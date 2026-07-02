@@ -1,0 +1,63 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-1">Ticket Dashboard</h1>
+        <p class="text-muted mb-0">Track support requests, priorities, assignments, and resolution status.</p>
+    </div>
+    <a href="{% url 'ticket_create' %}" class="btn btn-primary">Create Ticket</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Total</div><div class="stat-number">{{ total_tickets }}</div></div></div></div>
+    <div class="col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Open</div><div class="stat-number">{{ open_tickets }}</div></div></div></div>
+    <div class="col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">In Progress</div><div class="stat-number">{{ in_progress_tickets }}</div></div></div></div>
+    <div class="col-md"><div class="card stat-card"><div class="card-body"><div class="text-muted">Resolved</div><div class="stat-number">{{ resolved_tickets }}</div></div></div></div>
+</div>
+<form method="get" class="card card-body mb-4">
+    <div class="row g-2">
+        <div class="col-md-4"><input class="form-control" type="text" name="q" placeholder="Search ticket title" value="{{ search_query }}"></div>
+        <div class="col-md-3">
+            <select class="form-select" name="status">
+                <option value="">All Statuses</option>
+                <option value="Open" {% if status_filter == "Open" %}selected{% endif %}>Open</option>
+                <option value="In Progress" {% if status_filter == "In Progress" %}selected{% endif %}>In Progress</option>
+                <option value="Resolved" {% if status_filter == "Resolved" %}selected{% endif %}>Resolved</option>
+                <option value="Closed" {% if status_filter == "Closed" %}selected{% endif %}>Closed</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="priority">
+                <option value="">All Priorities</option>
+                <option value="Low" {% if priority_filter == "Low" %}selected{% endif %}>Low</option>
+                <option value="Medium" {% if priority_filter == "Medium" %}selected{% endif %}>Medium</option>
+                <option value="High" {% if priority_filter == "High" %}selected{% endif %}>High</option>
+                <option value="Critical" {% if priority_filter == "Critical" %}selected{% endif %}>Critical</option>
+            </select>
+        </div>
+        <div class="col-md-2"><button class="btn btn-secondary w-100" type="submit">Filter</button></div>
+    </div>
+</form>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>ID</th><th>Title</th><th>Requester</th><th>Category</th><th>Priority</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td>#{{ ticket.id }}</td>
+                    <td><a href="{% url 'ticket_detail' ticket.pk %}">{{ ticket.title }}</a></td>
+                    <td>{{ ticket.requester_name }}</td>
+                    <td>{{ ticket.category }}</td>
+                    <td><span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td>
+                    <td><span class="badge status-{{ ticket.status|slugify }}">{{ ticket.status }}</span></td>
+                    <td>{{ ticket.assignee|default:"Unassigned" }}</td>
+                    <td>{{ ticket.updated_at|date:"M d, Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center py-4 text-muted">No tickets found. Create the first ticket to get started.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

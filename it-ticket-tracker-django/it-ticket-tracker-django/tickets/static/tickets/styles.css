@@ -1,0 +1,13 @@
+body { background: #f6f8fb; }
+.card { border: 1px solid #e6e9ef; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.stat-card { min-height: 105px; }
+.stat-number { font-size: 2rem; font-weight: 700; }
+.badge { font-size: 0.78rem; }
+.priority-low { background: #6c757d; }
+.priority-medium { background: #0d6efd; }
+.priority-high { background: #fd7e14; }
+.priority-critical { background: #dc3545; }
+.status-open { background: #0d6efd; }
+.status-in-progress { background: #fd7e14; }
+.status-resolved { background: #198754; }
+.status-closed { background: #6c757d; }

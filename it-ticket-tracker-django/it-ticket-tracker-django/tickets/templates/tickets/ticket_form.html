@@ -1,0 +1,29 @@
+{% extends "tickets/base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header"><h1 class="h4 mb-0">{{ page_title }}</h1></div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3"><label class="form-label">Title</label>{{ form.title }}</div>
+                    <div class="mb-3"><label class="form-label">Description</label>{{ form.description }}</div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label class="form-label">Requester Name</label>{{ form.requester_name }}</div>
+                        <div class="col-md-6 mb-3"><label class="form-label">Requester Email</label>{{ form.requester_email }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3"><label class="form-label">Category</label>{{ form.category }}</div>
+                        <div class="col-md-4 mb-3"><label class="form-label">Priority</label>{{ form.priority }}</div>
+                        <div class="col-md-4 mb-3"><label class="form-label">Status</label>{{ form.status }}</div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Assignee</label>{{ form.assignee }}</div>
+                    <div class="mb-3"><label class="form-label">Resolution Notes</label>{{ form.resolution_notes }}</div>
+                    <div class="d-flex gap-2"><button class="btn btn-primary" type="submit">Save Ticket</button><a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
